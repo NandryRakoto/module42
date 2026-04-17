@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Téléchargement Sécurisé</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen flex items-center justify-center p-6">
+
+    <div class="absolute top-0 left-0 w-full h-full overflow-hidden -z-10">
+        <div class="absolute -top-[10%] -left-[10%] w-[40%] h-[40%] rounded-full bg-blue-100 blur-[120px]"></div>
+        <div class="absolute -bottom-[10%] -right-[10%] w-[40%] h-[40%] rounded-full bg-indigo-100 blur-[120px]"></div>
+    </div>
+
+    <main class="glass-card max-w-md w-full rounded-3xl shadow-2xl p-8 text-center transition-all hover:shadow-indigo-100/50">
+        
+        <div class="mb-6 relative inline-block">
+            <div class="w-24 h-24 bg-indigo-600 rounded-2xl flex items-center justify-center shadow-lg mx-auto transform -rotate-6">
+                <i class="fa-solid fa-file-archive text-4xl text-white"></i>
+            </div>
+            <div class="absolute -bottom-2 -right-2 w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-md">
+                <i class="fa-solid fa-check text-green-500 text-sm"></i>
+            </div>
+        </div>
+
+        <h1 class="text-2xl font-bold text-slate-800 mb-2">Prêt pour l'extraction</h1>
+        <p class="text-slate-500 text-sm mb-8">
+            Le fichier <span class="font-semibold text-slate-700">Nom_fichier.zip</span> a été vérifié et il est prêt à être téléchargé sur votre appareil.
+        </p>
+
+        <div class="flex justify-between items-center bg-slate-50 rounded-xl p-4 mb-8 border border-slate-100">
+            <div class="text-left">
+                <p class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Format</p>
+                <p class="text-sm font-semibold text-slate-700 uppercase">ZIP Archive</p>
+            </div>
+            <div class="h-8 w-[1px] bg-slate-200"></div>
+            <div class="text-right">
+                <p class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Sécurité</p>
+                <p class="text-sm font-semibold text-green-600">Scan OK</p>
+            </div>
+        </div>
+
+        <a href="discovery_piscine.zip" 
+           class="group relative inline-flex items-center justify-center w-full px-8 py-4 font-semibold text-white transition-all duration-200 bg-indigo-600 rounded-xl hover:bg-indigo-700 active:scale-95 shadow-lg shadow-indigo-200"
+           download>
+            <i class="fa-solid fa-download mr-3 group-hover:animate-bounce"></i>
+            Télécharger maintenant
+        </a>
+
+        <p class="mt-8 text-xs text-slate-400">
+            Lien sécurisé généré le <span id="current-date"></span>
+        </p>
+    </main>
+
+    <script>
+        // Petite touche d'UX : Affiche la date du jour
+        const options = { year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById('current-date').textContent = new Date().toLocaleDateString('fr-FR', options);
+    </script>
+
+</body>
+</html>
